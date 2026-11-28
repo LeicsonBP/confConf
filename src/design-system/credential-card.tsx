@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/design-system/button";
+import { InstallAppButton } from "@/design-system/install-app";
 import { formatEventDate } from "@/modules/events/domain/event";
 
 export interface CredentialData {
@@ -198,6 +199,8 @@ export function CredentialCard({
         <strong className="text-ink">Acessar minha área</strong> é necessário para cadastrar sua
         lista de desejos e, depois do sorteio, ver quem você tirou.
       </p>
+
+      <InstallAppButton />
 
       <p className="text-xs text-ink-faint">
         Guarde o arquivo: é com esse usuário e senha que você entra na sua área. Se perder, ainda dá

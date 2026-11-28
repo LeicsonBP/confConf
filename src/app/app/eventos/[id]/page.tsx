@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ButtonLink } from "@/design-system/button";
 import { IconGift, IconInfo } from "@/design-system/icons";
+import { InstallAppButton } from "@/design-system/install-app";
 import { PerforatedDivider, Stamp, TicketCard } from "@/design-system/ticket";
 import { createClient } from "@/lib/supabase/server";
 import { requireParticipant } from "@/modules/auth/server/participant-session";
@@ -95,6 +96,8 @@ export default async function ParticipantEventPage({
           Ao clicar, você vai para a página de cadastro dos seus presentes.
         </p>
       </div>
+
+      <InstallAppButton />
 
       <TicketCard className="p-6 sm:p-8">
         <h2 className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-ink-soft">

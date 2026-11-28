@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import "./install-prompt";
 
 export function ServiceWorkerRegister() {
   useEffect(() => {
