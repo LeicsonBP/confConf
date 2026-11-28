@@ -1815,6 +1815,7 @@ Nada mais é necessário: Docker, Cloudflare, cartão de crédito e domínio nã
 | 1.38 | 2026-11-28 | Ajustes da confirmação de cadastro: botão de instalação preto, texto "Acessar área do participante", download alinhado ao card e login oculto após o cadastro |
 | 1.39 | 2026-11-28 | Notificações push + central no app: sorteio e lembretes de 7 dias/1 dia, com cron diário e ativação opcional (D-34, BR-45/46) |
 | 1.40 | 2026-11-28 | Migração do Cron Jobs da Vercel para Schedules (path GET, fuso America/Sao_Paulo) |
+| 1.41 | 2026-11-28 | Push: botão ao lado de instalar app, grade responsiva e solicitação automática ao concluir cadastro/entrar na área |
 
 ---
 
