@@ -99,6 +99,10 @@ export default async function ParticipantEventPage({
 
       <InstallAppButton />
 
+      <ButtonLink href="/app/notificacoes" variant="outline" className="self-start">
+        Ativar notificações
+      </ButtonLink>
+
       <TicketCard className="p-6 sm:p-8">
         <h2 className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-ink-soft">
           <IconInfo size={14} />

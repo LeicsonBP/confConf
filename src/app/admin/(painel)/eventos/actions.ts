@@ -8,6 +8,7 @@ import { requireAdmin } from "@/modules/auth/server/session";
 import { verifyCaptcha } from "@/modules/auth/server/captcha";
 import { eventInputSchema, toEventRow } from "@/modules/events/domain/event";
 import { FOOD_KEYS } from "@/modules/food-planning/rules";
+import { dispatchPendingNotifications } from "@/modules/notifications/server/dispatch";
 import type { EventFormState } from "./types";
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -158,6 +159,12 @@ export async function runDraw(
       return { error: "Esta confraternização está sem amigo secreto." };
     }
     return { error: "Não foi possível realizar o sorteio." };
+  }
+
+  try {
+    await dispatchPendingNotifications({ eventId, kind: "sorteio" });
+  } catch (dispatchError) {
+    console.error("Falha ao enviar notificações do sorteio", dispatchError);
   }
 
   revalidatePath(`/admin/eventos/${eventId}`);

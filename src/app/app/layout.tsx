@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HeaderNav } from "@/design-system/header-nav";
-import { IconUser } from "@/design-system/icons";
+import { IconBell, IconUser } from "@/design-system/icons";
 import { Stamp } from "@/design-system/ticket";
+import { createClient } from "@/lib/supabase/server";
 import { requireParticipant } from "@/modules/auth/server/participant-session";
 import { signOutParticipant } from "./actions";
 
@@ -15,6 +16,12 @@ export const metadata: Metadata = {
 
 export default async function ParticipantLayout({ children }: { children: React.ReactNode }) {
   const session = await requireParticipant();
+  const supabase = await createClient();
+  const { count } = await supabase
+    .from("notifications")
+    .select("id", { count: "exact", head: true })
+    .is("read_at", null);
+  const unreadCount = count ?? 0;
 
   return (
     <div className="flex flex-1 flex-col">
@@ -34,7 +41,23 @@ export default async function ParticipantLayout({ children }: { children: React.
                 </Stamp>
               </div>
             </div>
-            <div className="ml-auto">
+            <div className="ml-auto flex items-center gap-2">
+              <Link
+                href="/app/notificacoes"
+                aria-label={
+                  unreadCount > 0
+                    ? `Notificações, ${unreadCount} não lidas`
+                    : "Notificações"
+                }
+                className="relative inline-flex h-11 w-11 items-center justify-center border-2 border-ink bg-transparent text-ink transition-colors hover:bg-paper-3"
+              >
+                <IconBell size={20} />
+                {unreadCount > 0 ? (
+                  <span className="absolute -right-1.5 -top-1.5 min-w-5 border-2 border-paper-2 bg-stamp px-1 text-center font-mono text-[9px] leading-4 text-paper">
+                    {unreadCount > 9 ? "9+" : unreadCount}
+                  </span>
+                ) : null}
+              </Link>
               <HeaderNav
                 profileHref="/app/perfil"
                 homeHref="/app"

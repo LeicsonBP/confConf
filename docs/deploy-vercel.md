@@ -33,9 +33,14 @@ Em **Settings → Environment Variables**, com o mesmo valor para **Production**
 | `SUPABASE_SERVICE_ROLE_KEY` | chave service role (`SUPABASE_SERVICE_ROLE_KEY` em `.ops/confconf.env`) |
 | `APP_SECRET` | `APP_SECRET` em `.ops/confconf.env` |
 | `NEXT_PUBLIC_APP_URL` | URL pública de produção |
+| `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | chave pública VAPID (`.ops/notifications.env`) |
+| `VAPID_PRIVATE_KEY` | chave privada VAPID (`.ops/notifications.env`) |
+| `VAPID_SUBJECT` | `https://confconf.vercel.app` |
+| `CRON_SECRET` | segredo do cron (`.ops/notifications.env`) |
 
-> `SUPABASE_SERVICE_ROLE_KEY` e `APP_SECRET` **nunca** com prefixo `NEXT_PUBLIC_`.
+> `SUPABASE_SERVICE_ROLE_KEY`, `APP_SECRET`, `VAPID_PRIVATE_KEY` e `CRON_SECRET` **nunca** com prefixo `NEXT_PUBLIC_`.
 > O arquivo `.ops/confconf.env` é local e ignorado pelo git — não cole esses valores em arquivos versionados.
+> O cron `/api/cron/notifications` é configurado em `vercel.json` e roda diariamente às 12:00 UTC.
 
 ## 4. Branches e ambientes
 

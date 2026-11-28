@@ -81,6 +81,7 @@ Convenção de identificadores usada em todo o documento: `D-` decisão, `REQ-` 
 | D-31 | Removida a opção **“Outra restrição”**; cadastros existentes foram limpos e o campo de detalhe ficou obsoleto | Cliente (2026-11-14) | Ajusta BR-18 e §11.8 |
 | D-32 | Bloquear **cadastro duplicado** no mesmo evento por nome normalizado + data de nascimento; nesse caso, mostrar o usuário existente e redirecionar para o login com ele preenchido | Cliente (2026-11-28) | Ajusta BR-43; limpeza dos duplicados antigos |
 | D-33 | Login do participante com **duas formas**: usuário + senha ou **nome completo + data de nascimento + senha**; convite ganha botão de login no topo | Cliente (2026-11-28) | Ajusta BR-44 |
+| D-34 | Notificações **push via PWA + central no app**: aviso de sorteio e lembretes de 7 dias e 1 dia antes; cron diário na Vercel | Cliente (2026-11-28) | Novo §11.9; ajusta O-10 |
 
 ---
 
@@ -248,6 +249,8 @@ Todas as exigências de §2, §3.1, §3.2, §4, §5 e §6 do briefing foram mant
 | BR-42 | O admin escolhe quais itens serão comprados e clica em Calcular; o planejamento alimentar calcula apenas os itens selecionados (a seleção fica salva no evento) |
 | BR-43 | Não pode haver duas participações da mesma pessoa no mesmo evento (nome normalizado + data de nascimento); ao tentar cadastrar de novo, o sistema mostra o usuário existente e leva ao login com ele preenchido |
 | BR-44 | O login do participante aceita usuário + senha ou nome completo + data de nascimento + senha, sempre com captcha e mensagens genéricas em caso de falha |
+| BR-45 | Cada participante ativo recebe uma notificação de sorteio na central e, se ativou push, no celular; desfazer o sorteio remove a notificação da central |
+| BR-46 | Lembretes de proximidade são criados uma única vez, exatamente 7 dias e 1 dia antes da data local do evento; push é opcional e depende de PWA instalada e permissão |
 | BR-29 | Após a recuperação, todas as sessões do participante são revogadas |
 | BR-30 | Todo texto exibido é pt-BR; datas no fuso do evento; valores em BRL |
 | BR-31 | O participante edita apenas as próprias restrições alimentares (nome, usuário e data de nascimento são imutáveis); o admin não edita dados do participante, apenas remove |
@@ -354,7 +357,7 @@ Nenhuma delas bloqueia o M0. Todas têm recomendação técnica e serão confirm
 | O-07 | Admin vê listas de desejos? | Não; apenas o dono e o amigo sorteado | M3 |
 | O-08 | Participante vê a lista de outros participantes? | Não na v1; só o próprio par do sorteio | M3 |
 | O-09 | Exportar planejamento alimentar | Impressão via CSS (sem CSV) na v1 | M5 |
-| O-10 | Notificações | Nenhuma na v1 (sem e-mail) | M6 |
+| O-10 | Notificações | **Implementado**: central no app + push PWA (D-34) | M6 |
 | O-11 | Parâmetros das estimativas alimentares | Revisar valores com o cliente no M5 antes de fechar | M5 |
 | O-12 | Backup/restauração | Depende do plano Supabase (O-02); documentar runbook | M7 |
 
@@ -1105,6 +1108,15 @@ Cálculo: `quantidade = arredonda_para_cima(pessoas × consumo, múltiplo de 5)`
 - A visão consolidada agrupa por restrição (sem opção de texto livre).
 - Nenhum dado pessoal aparece em log.
 
+### 11.9 Notificações
+
+- Central em `/app/notificacoes`, com sino e contador de não lidas no cabeçalho do participante.
+- O sorteio cria uma notificação `sorteio` para cada participante ativo; desfazer o sorteio remove essas notificações.
+- O cron diário cria os lembretes `evento_7d` e `evento_1d` exatamente na data local correspondente; a unique `(participant_id, kind)` evita duplicidade.
+- Push via PWA é opcional: exige instalar o app e autorizar notificações. Sem isso, o aviso continua na central.
+- Falhas de push não bloqueiam o sorteio nem a criação das notificações; o cron tenta novamente até 3 vezes.
+- No iPhone, push só funciona com o app adicionado à Tela de Início (iOS 16.4+).
+
 ---
 
 ## 12. UI/UX e identidade visual
@@ -1801,6 +1813,7 @@ Nada mais é necessário: Docker, Cloudflare, cartão de crédito e domínio nã
 | 1.36 | 2026-11-28 | Texto do convite para "Entrar na área de participante"; margem externa padronizada com a do convite e rótulo "Nome e data de nascimento" |
 | 1.37 | 2026-11-28 | Botão "Instalar app no celular" no fim do cadastro e na área do participante, usando o prompt nativo do Chrome com instruções de fallback |
 | 1.38 | 2026-11-28 | Ajustes da confirmação de cadastro: botão de instalação preto, texto "Acessar área do participante", download alinhado ao card e login oculto após o cadastro |
+| 1.39 | 2026-11-28 | Notificações push + central no app: sorteio e lembretes de 7 dias/1 dia, com cron diário e ativação opcional (D-34, BR-45/46) |
 
 ---
 
