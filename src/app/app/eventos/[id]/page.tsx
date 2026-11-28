@@ -98,7 +98,7 @@ export default async function ParticipantEventPage({
         </p>
       </div>
 
-      <div className="flex flex-wrap items-start gap-3">
+      <div className="grid w-full grid-cols-2 items-start gap-2 sm:flex sm:w-auto sm:gap-3">
         <InstallAppButton />
         <PushNotificationsButton />
       </div>
