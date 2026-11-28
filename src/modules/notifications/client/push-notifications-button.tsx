@@ -38,10 +38,11 @@ export function PushNotificationsButton({ className = "" }: { className?: string
     setBusy(false);
   }
 
-  if (state === "loading") return null;
-
   const unavailable =
-    state === "unsupported" || state === "unconfigured" || state === "ios-install";
+    state === "loading" ||
+    state === "unsupported" ||
+    state === "unconfigured" ||
+    state === "ios-install";
   const blocked = state === "denied";
 
   let label = "Ativar notificações";
