@@ -1,10 +1,13 @@
 "use server";
 
 import { z } from "zod";
+import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { Identifier } from "@/modules/auth/domain/identifier";
 import { PinPolicy } from "@/modules/auth/domain/pin";
 import { verifyCaptcha } from "@/modules/auth/server/captcha";
+import { normalizePersonName } from "@/modules/participants/domain/name";
 import type { SignupState } from "./types";
 
 const ALLOWED_RESTRICTIONS = [
@@ -79,6 +82,46 @@ export async function signUpWithInvite(
   const preview = previewData as InvitePreview | null;
   if (!preview?.valid) {
     return { error: "Este convite não está mais válido. Peça um novo link." };
+  }
+
+  const admin = createAdminClient();
+  const { data: inviteRow } = await admin
+    .from("invites")
+    .select("event_id")
+    .eq("token_hash", parsed.data.tokenHash)
+    .maybeSingle();
+
+  if (inviteRow?.event_id) {
+    const { data: eventParticipants } = await admin
+      .from("event_participants")
+      .select("user_id,joined_at")
+      .eq("event_id", inviteRow.event_id)
+      .is("removed_at", null)
+      .order("joined_at", { ascending: false });
+
+    const userIds = (eventParticipants ?? []).map((participant) => participant.user_id);
+    if (userIds.length > 0) {
+      const { data: profiles } = await admin
+        .from("profiles")
+        .select("id,username,full_name,birth_date")
+        .in("id", userIds);
+
+      const profileById = new Map((profiles ?? []).map((profile) => [profile.id, profile]));
+      const normalizedName = normalizePersonName(parsed.data.fullName);
+
+      for (const participant of eventParticipants ?? []) {
+        const profile = profileById.get(participant.user_id);
+        if (
+          profile &&
+          profile.birth_date === parsed.data.birthDate &&
+          normalizePersonName(profile.full_name) === normalizedName
+        ) {
+          redirect(
+            `/entrar?usuario=${encodeURIComponent(profile.username)}&jaCadastrado=1`,
+          );
+        }
+      }
+    }
   }
 
   const normalizedPin = PinPolicy.normalize(parsed.data.pin);

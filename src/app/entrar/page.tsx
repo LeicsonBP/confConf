@@ -13,9 +13,17 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function ParticipantLoginPage() {
+export default async function ParticipantLoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ usuario?: string; jaCadastrado?: string }>;
+}) {
   const session = await getParticipantSession();
   if (session) redirect("/app");
+
+  const resolved = await searchParams;
+  const initialUsername = typeof resolved.usuario === "string" ? resolved.usuario : "";
+  const alreadyRegistered = resolved.jaCadastrado === "1";
 
   const { question, token } = createCaptcha();
 
@@ -35,7 +43,12 @@ export default async function ParticipantLoginPage() {
         </p>
 
         <div className="mt-6">
-          <ParticipantLoginForm question={question} token={token} />
+          <ParticipantLoginForm
+            question={question}
+            token={token}
+            initialUsername={initialUsername}
+            alreadyRegistered={alreadyRegistered}
+          />
         </div>
 
         <p className="mt-6 text-sm text-ink-soft">

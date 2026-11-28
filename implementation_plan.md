@@ -79,6 +79,7 @@ Convenção de identificadores usada em todo o documento: `D-` decisão, `REQ-` 
 | D-29 | Exclusão do evento confirmada apenas com a palavra **`deletar`** (campo em caixa baixa) + **captcha**, sem exigir o nome da confraternização | Cliente (2026-11-14) | Ajusta BR-26 e o formulário de exclusão |
 | D-30 | Convites podem ser **excluídos** (remoção física) em vez de revogados, para manter a área do admin limpa; a prévia do convite mostra "Cadastre-se para: (nome)" | Cliente (2026-11-14) | Ajusta UC-07, BR-05/06 e AC-04 |
 | D-31 | Removida a opção **“Outra restrição”**; cadastros existentes foram limpos e o campo de detalhe ficou obsoleto | Cliente (2026-11-14) | Ajusta BR-18 e §11.8 |
+| D-32 | Bloquear **cadastro duplicado** no mesmo evento por nome normalizado + data de nascimento; nesse caso, mostrar o usuário existente e redirecionar para o login com ele preenchido | Cliente (2026-11-28) | Ajusta BR-43; limpeza dos duplicados antigos |
 
 ---
 
@@ -244,6 +245,7 @@ Todas as exigências de §2, §3.1, §3.2, §4, §5 e §6 do briefing foram mant
 | BR-40 | O evento com amigo secreto pode ter uma **data prevista do sorteio** (opcional), exibida na área do participante até o sorteio acontecer |
 | BR-41 | Contas sem nenhuma participação em confraternização não são recuperáveis e devem ser limpas do banco (exceto o administrador) |
 | BR-42 | O admin escolhe quais itens serão comprados e clica em Calcular; o planejamento alimentar calcula apenas os itens selecionados (a seleção fica salva no evento) |
+| BR-43 | Não pode haver duas participações da mesma pessoa no mesmo evento (nome normalizado + data de nascimento); ao tentar cadastrar de novo, o sistema mostra o usuário existente e leva ao login com ele preenchido |
 | BR-29 | Após a recuperação, todas as sessões do participante são revogadas |
 | BR-30 | Todo texto exibido é pt-BR; datas no fuso do evento; valores em BRL |
 | BR-31 | O participante edita apenas as próprias restrições alimentares (nome, usuário e data de nascimento são imutáveis); o admin não edita dados do participante, apenas remove |
@@ -1792,6 +1794,7 @@ Nada mais é necessário: Docker, Cloudflare, cartão de crédito e domínio nã
 | 1.31 | 2026-11-14 | Excluir convite vira ícone de lixeira, com a mesma altura do selo de status (Ativo/Inativo) |
 | 1.32 | 2026-11-14 | Lixeira em terracota e selo de status do convite maior, com alturas equivalentes (33 px) |
 | 1.33 | 2026-11-14 | Opção "Outra restrição" removida; cadastros existentes limpos e restrição no banco para impedir o valor antigo |
+| 1.34 | 2026-11-28 | Cadastro duplicado detectado por nome + nascimento e redirecionado ao login com usuário preenchido; duplicados antigos removidos, mantendo o cadastro mais recente |
 
 ---
 
