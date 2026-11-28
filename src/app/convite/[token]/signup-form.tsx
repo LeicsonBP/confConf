@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { Button } from "@/design-system/button";
+import { Button, ButtonLink } from "@/design-system/button";
 import { Field, inputClassName } from "@/design-system/field";
 import { DIETARY_OPTIONS } from "@/modules/participants/domain/restrictions";
 import { CredentialCard } from "@/design-system/credential-card";
@@ -25,6 +25,15 @@ export function SignupForm({ tokenHash, question, captchaToken }: SignupFormProp
 
   return (
     <form action={formAction} className="flex flex-col gap-8">
+      <div className="flex flex-col gap-2">
+        <ButtonLink href="/entrar" variant="primary" className="w-full sm:w-auto">
+          Já tem cadastro? Entrar na área de participante
+        </ButtonLink>
+        <p className="text-xs text-ink-faint">
+          Use seu usuário e senha para ver a lista de desejos e o sorteio.
+        </p>
+      </div>
+
       <div>
         <h2 className="font-display text-2xl leading-none">Seus dados</h2>
         <p className="mt-2 text-sm text-ink-soft">

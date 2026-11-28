@@ -56,7 +56,7 @@ export function InstallAppButton({ className = "" }: { className?: string }) {
 
   return (
     <div className={`flex flex-col gap-2 ${className}`}>
-      <Button type="button" variant="secondary" onClick={install}>
+      <Button type="button" variant="primary" onClick={install}>
         Instalar app no celular
       </Button>
       {message ? (

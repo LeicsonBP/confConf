@@ -1800,6 +1800,7 @@ Nada mais é necessário: Docker, Cloudflare, cartão de crédito e domínio nã
 | 1.35 | 2026-11-28 | Botão "Já tem cadastro?" no topo do convite e login alternativo por nome completo + data de nascimento + senha (D-33, BR-44) |
 | 1.36 | 2026-11-28 | Texto do convite para "Entrar na área de participante"; margem externa padronizada com a do convite e rótulo "Nome e data de nascimento" |
 | 1.37 | 2026-11-28 | Botão "Instalar app no celular" no fim do cadastro e na área do participante, usando o prompt nativo do Chrome com instruções de fallback |
+| 1.38 | 2026-11-28 | Ajustes da confirmação de cadastro: botão de instalação preto, texto "Acessar área do participante", download alinhado ao card e login oculto após o cadastro |
 
 ---
 

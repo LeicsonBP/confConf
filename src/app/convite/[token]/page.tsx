@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { cache } from "react";
-import { ButtonLink } from "@/design-system/button";
 import { PerforatedDivider, TicketCard } from "@/design-system/ticket";
 import { createClient } from "@/lib/supabase/server";
 import { sha256Hex } from "@/lib/crypto";
@@ -147,15 +146,6 @@ export default async function InvitePage({ params }: { params: Promise<{ token: 
             ? ` · Até R$ ${formatCentsToBrl(event.max_gift_cents)}`
             : ""}
         </p>
-
-        <div className="mt-6 flex flex-col gap-2">
-          <ButtonLink href="/entrar" variant="primary" className="w-full sm:w-auto">
-            Já tem cadastro? Entrar na área de participante
-          </ButtonLink>
-          <p className="text-xs text-ink-faint">
-            Use seu usuário e senha para ver a lista de desejos e o sorteio.
-          </p>
-        </div>
 
         <PerforatedDivider className="my-8" />
 

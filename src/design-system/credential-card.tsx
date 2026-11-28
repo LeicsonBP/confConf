@@ -178,26 +178,27 @@ export function CredentialCard({
           href="/app"
           className="inline-flex h-12 w-full items-center justify-center border-2 border-ink bg-ink px-6 py-2.5 font-mono text-xs uppercase tracking-[0.15em] text-paper transition-colors hover:border-stamp hover:bg-stamp sm:w-auto"
         >
-          Acessar minha área
+          Acessar área do participante
         </Link>
         <Button
           type="button"
           variant="secondary"
           onClick={saveImage}
-          className="h-12 w-full sm:w-auto"
+          className="h-12 w-full sm:ml-auto sm:w-auto"
         >
           Baixar informações de acesso
         </Button>
-        {saved ? (
-          <span role="status" className="text-sm text-bottle">
-            Arquivo salvo!
-          </span>
-        ) : null}
       </div>
 
+      {saved ? (
+        <p role="status" className="text-sm text-bottle">
+          Arquivo salvo!
+        </p>
+      ) : null}
+
       <p className="border-2 border-dashed border-ink-faint px-4 py-3 text-sm text-ink-soft">
-        <strong className="text-ink">Acessar minha área</strong> é necessário para cadastrar sua
-        lista de desejos e, depois do sorteio, ver quem você tirou.
+        <strong className="text-ink">Acessar área do participante</strong> é necessário para
+        cadastrar sua lista de desejos e, depois do sorteio, ver quem você tirou.
       </p>
 
       <InstallAppButton />
