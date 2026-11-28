@@ -2,52 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { Button } from "@/design-system/button";
-
-type PushState =
-  | "loading"
-  | "unsupported"
-  | "unconfigured"
-  | "ios-install"
-  | "denied"
-  | "prompt"
-  | "subscribed"
-  | "error";
-
-const PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? "";
-
-function isIos(): boolean {
-  return (
-    /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
-  );
-}
-
-function isStandalone(): boolean {
-  return (
-    window.matchMedia("(display-mode: standalone)").matches ||
-    (navigator as Navigator & { standalone?: boolean }).standalone === true
-  );
-}
-
-function urlBase64ToUint8Array(value: string): Uint8Array<ArrayBuffer> {
-  const padding = "=".repeat((4 - (value.length % 4)) % 4);
-  const base64 = (value + padding).replace(/-/g, "+").replace(/_/g, "/");
-  const raw = window.atob(base64);
-  const output = new Uint8Array(new ArrayBuffer(raw.length));
-  for (let index = 0; index < raw.length; index += 1) {
-    output[index] = raw.charCodeAt(index);
-  }
-  return output;
-}
-
-async function getRegistration(): Promise<ServiceWorkerRegistration> {
-  return Promise.race([
-    navigator.serviceWorker.ready,
-    new Promise<never>((_, reject) => {
-      window.setTimeout(() => reject(new Error("Service worker indisponível.")), 4000);
-    }),
-  ]);
-}
+import {
+  disablePush,
+  enablePush,
+  PUSH_CHANGED_EVENT,
+  readPushState,
+  type PushState,
+} from "@/modules/notifications/client/push-client";
 
 export function PushNotificationsCard() {
   const [state, setState] = useState<PushState>("loading");
@@ -57,108 +18,45 @@ export function PushNotificationsCard() {
   useEffect(() => {
     let active = true;
 
-    async function check() {
-      if (!PUBLIC_KEY) {
-        if (active) setState("unconfigured");
-        return;
-      }
-
-      if (
-        !("serviceWorker" in navigator) ||
-        !("PushManager" in window) ||
-        !("Notification" in window)
-      ) {
-        if (active) setState("unsupported");
-        return;
-      }
-
-      if (isIos() && !isStandalone()) {
-        if (active) setState("ios-install");
-        return;
-      }
-
-      try {
-        const registration = await getRegistration();
-        const subscription = await registration.pushManager.getSubscription();
-        if (!active) return;
-
-        if (subscription) {
-          setState("subscribed");
-        } else if (Notification.permission === "denied") {
-          setState("denied");
-        } else {
-          setState("prompt");
-        }
-      } catch {
-        if (active) setState("error");
-      }
+    async function update() {
+      const next = await readPushState();
+      if (active) setState(next);
     }
 
-    void check();
+    void update();
+    window.addEventListener(PUSH_CHANGED_EVENT, update);
+
     return () => {
       active = false;
+      window.removeEventListener(PUSH_CHANGED_EVENT, update);
     };
   }, []);
 
   async function enable() {
     setBusy(true);
     setMessage(null);
+    const next = await enablePush();
+    setState(next);
+    setBusy(false);
 
-    try {
-      const permission = await Notification.requestPermission();
-      if (permission !== "granted") {
-        setState(permission === "denied" ? "denied" : "prompt");
-        return;
-      }
-
-      const registration = await getRegistration();
-      const subscription = await registration.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey: urlBase64ToUint8Array(PUBLIC_KEY),
-      });
-
-      const response = await fetch("/api/push/subscribe", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(subscription.toJSON()),
-      });
-
-      if (!response.ok) throw new Error("Falha ao salvar assinatura.");
-
-      setState("subscribed");
+    if (next === "subscribed") {
       setMessage("Notificações ativadas neste dispositivo.");
-    } catch {
-      setState("error");
+    } else if (next === "error") {
       setMessage("Não foi possível ativar as notificações.");
-    } finally {
-      setBusy(false);
     }
   }
 
   async function disable() {
     setBusy(true);
     setMessage(null);
+    const next = await disablePush();
+    setState(next);
+    setBusy(false);
 
-    try {
-      const registration = await getRegistration();
-      const subscription = await registration.pushManager.getSubscription();
-
-      if (subscription) {
-        const endpoint = subscription.endpoint;
-        await subscription.unsubscribe();
-        await fetch("/api/push/subscribe", {
-          method: "DELETE",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ endpoint }),
-        });
-      }
-
-      setState("prompt");
+    if (next === "prompt") {
       setMessage("Notificações desativadas neste dispositivo.");
-    } catch {
+    } else if (next === "error") {
       setMessage("Não foi possível desativar as notificações.");
-    } finally {
-      setBusy(false);
     }
   }
 
@@ -219,9 +117,12 @@ export function PushNotificationsCard() {
       ) : null}
 
       {state === "error" ? (
-        <p className="mt-4 text-sm text-stamp">
-          Não foi possível ativar as notificações neste dispositivo.
-        </p>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <p className="text-sm text-stamp">Não foi possível verificar as notificações.</p>
+          <Button type="button" variant="outline" onClick={enable} disabled={busy}>
+            Tentar novamente
+          </Button>
+        </div>
       ) : null}
 
       {message ? (

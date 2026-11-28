@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/design-system/button";
 import { InstallAppButton } from "@/design-system/install-app";
+import { PushAutoPrompt } from "@/modules/notifications/client/push-auto-prompt";
+import { PushNotificationsButton } from "@/modules/notifications/client/push-notifications-button";
 import { formatEventDate } from "@/modules/events/domain/event";
 
 export interface CredentialData {
@@ -138,6 +140,8 @@ export function CredentialCard({
 
   return (
     <div className="flex flex-col gap-6">
+      <PushAutoPrompt context="signup" />
+
       <div>
         <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-bottle">{heading}</p>
         <h2 className="mt-2 font-display text-3xl leading-none">{subtitle}</h2>
@@ -201,7 +205,10 @@ export function CredentialCard({
         cadastrar sua lista de desejos e, depois do sorteio, ver quem você tirou.
       </p>
 
-      <InstallAppButton />
+      <div className="flex flex-wrap items-start gap-3">
+        <InstallAppButton />
+        <PushNotificationsButton />
+      </div>
 
       <p className="text-xs text-ink-faint">
         Guarde o arquivo: é com esse usuário e senha que você entra na sua área. Se perder, ainda dá

@@ -5,6 +5,7 @@ import { IconBell, IconUser } from "@/design-system/icons";
 import { Stamp } from "@/design-system/ticket";
 import { createClient } from "@/lib/supabase/server";
 import { requireParticipant } from "@/modules/auth/server/participant-session";
+import { PushAutoPrompt } from "@/modules/notifications/client/push-auto-prompt";
 import { signOutParticipant } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -25,6 +26,7 @@ export default async function ParticipantLayout({ children }: { children: React.
 
   return (
     <div className="flex flex-1 flex-col">
+      <PushAutoPrompt context="area" />
       <header className="border-b-2 border-ink bg-paper-2">
         <div className="mx-auto max-w-3xl px-6 pt-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
