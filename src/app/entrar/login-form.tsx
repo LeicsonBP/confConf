@@ -39,7 +39,7 @@ export function ParticipantLoginForm({
           variant={mode === "username" ? "primary" : "outline"}
           aria-pressed={mode === "username"}
           onClick={() => setMode("username")}
-          className="w-full px-3 text-[10px]"
+          className="w-full px-2 text-[9px] tracking-[0.1em]"
         >
           Usuário e senha
         </Button>
@@ -48,9 +48,9 @@ export function ParticipantLoginForm({
           variant={mode === "identity" ? "primary" : "outline"}
           aria-pressed={mode === "identity"}
           onClick={() => setMode("identity")}
-          className="w-full px-3 text-[10px]"
+          className="w-full px-2 text-[9px] tracking-[0.1em]"
         >
-          Nome e nascimento
+          Nome e data de nascimento
         </Button>
       </div>
 

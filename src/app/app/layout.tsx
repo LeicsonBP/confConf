@@ -61,7 +61,7 @@ export default async function ParticipantLayout({ children }: { children: React.
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-10">{children}</main>
+      <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-4 sm:py-10">{children}</main>
     </div>
   );
 }

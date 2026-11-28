@@ -1798,6 +1798,7 @@ Nada mais é necessário: Docker, Cloudflare, cartão de crédito e domínio nã
 | 1.33 | 2026-11-14 | Opção "Outra restrição" removida; cadastros existentes limpos e restrição no banco para impedir o valor antigo |
 | 1.34 | 2026-11-28 | Cadastro duplicado detectado por nome + nascimento e redirecionado ao login com usuário preenchido; duplicados antigos removidos, mantendo o cadastro mais recente |
 | 1.35 | 2026-11-28 | Botão "Já tem cadastro?" no topo do convite e login alternativo por nome completo + data de nascimento + senha (D-33, BR-44) |
+| 1.36 | 2026-11-28 | Texto do convite para "Entrar na área de participante"; margem externa padronizada com a do convite e rótulo "Nome e data de nascimento" |
 
 ---
 

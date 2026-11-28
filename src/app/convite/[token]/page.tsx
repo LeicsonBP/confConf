@@ -150,7 +150,7 @@ export default async function InvitePage({ params }: { params: Promise<{ token: 
 
         <div className="mt-6 flex flex-col gap-2">
           <ButtonLink href="/entrar" variant="primary" className="w-full sm:w-auto">
-            Já tem cadastro? Entrar na minha área
+            Já tem cadastro? Entrar na área de participante
           </ButtonLink>
           <p className="text-xs text-ink-faint">
             Use seu usuário e senha para ver a lista de desejos e o sorteio.
