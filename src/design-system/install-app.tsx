@@ -60,7 +60,7 @@ export function InstallAppButton({ className = "" }: { className?: string }) {
         type="button"
         variant="primary"
         onClick={install}
-        className="whitespace-nowrap px-3 text-[10px]"
+        className="whitespace-nowrap px-2 text-[9px] tracking-[0.1em]"
       >
         Instalar app
       </Button>
