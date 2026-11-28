@@ -72,6 +72,17 @@ export async function readPushState(): Promise<PushState> {
 }
 
 export async function enablePush(): Promise<PushState> {
+  if (!pendingEnable) {
+    pendingEnable = doEnablePush().finally(() => {
+      pendingEnable = null;
+    });
+  }
+  return pendingEnable;
+}
+
+let pendingEnable: Promise<PushState> | null = null;
+
+async function doEnablePush(): Promise<PushState> {
   const current = await readPushState();
   if (current !== "prompt") return current;
 
@@ -129,7 +140,8 @@ export async function disablePush(): Promise<PushState> {
 
 /**
  * Solicita permissão automaticamente uma única vez por contexto.
- * Se o navegador bloquear a solicitação sem gesto, o botão continua disponível.
+ * Usa a ativação do usuário quando disponível; caso contrário, espera o
+ * primeiro toque/tecla para o navegador permitir a solicitação.
  */
 export async function autoEnablePush(context: "signup" | "area"): Promise<void> {
   if (!PUSH_PUBLIC_KEY || typeof window === "undefined") return;
@@ -139,7 +151,24 @@ export async function autoEnablePush(context: "signup" | "area"): Promise<void> 
 
   window.localStorage.setItem(key, "1");
   const state = await readPushState();
-  if (state === "prompt") {
+  if (state !== "prompt") return;
+
+  const activation = navigator as Navigator & { userActivation?: { isActive: boolean } };
+  if (activation.userActivation?.isActive) {
     await enablePush();
+    return;
   }
+
+  await new Promise<void>((resolve) => {
+    const onInteraction = () => {
+      window.removeEventListener("pointerdown", onInteraction);
+      window.removeEventListener("keydown", onInteraction);
+      resolve();
+    };
+
+    window.addEventListener("pointerdown", onInteraction);
+    window.addEventListener("keydown", onInteraction);
+  });
+
+  await enablePush();
 }
