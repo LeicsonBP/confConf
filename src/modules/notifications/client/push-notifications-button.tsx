@@ -64,7 +64,7 @@ export function PushNotificationsButton({ className = "" }: { className?: string
       onClick={handleClick}
       disabled={busy || unavailable || blocked}
       title={title}
-      className={className}
+      className={`whitespace-nowrap px-3 text-[10px] ${className}`}
     >
       {label}
     </Button>
