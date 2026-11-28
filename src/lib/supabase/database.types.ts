@@ -169,84 +169,6 @@ export type Database = {
           },
         ]
       }
-      notifications: {
-        Row: {
-          created_at: string
-          event_id: string
-          id: string
-          kind: Database["public"]["Enums"]["notification_kind"]
-          participant_id: string
-          push_attempts: number
-          pushed_at: string | null
-          read_at: string | null
-        }
-        Insert: {
-          created_at?: string
-          event_id: string
-          id?: string
-          kind: Database["public"]["Enums"]["notification_kind"]
-          participant_id: string
-          push_attempts?: number
-          pushed_at?: string | null
-          read_at?: string | null
-        }
-        Update: {
-          created_at?: string
-          event_id?: string
-          id?: string
-          kind?: Database["public"]["Enums"]["notification_kind"]
-          participant_id?: string
-          push_attempts?: number
-          pushed_at?: string | null
-          read_at?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "notifications_event_id_fkey"
-            columns: ["event_id"]
-            isOneToOne: false
-            referencedRelation: "events"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "notifications_participant_id_fkey"
-            columns: ["participant_id"]
-            isOneToOne: false
-            referencedRelation: "event_participants"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      push_subscriptions: {
-        Row: {
-          auth: string
-          created_at: string
-          endpoint: string
-          id: string
-          p256dh: string
-          updated_at: string
-          user_id: string
-        }
-        Insert: {
-          auth: string
-          created_at?: string
-          endpoint: string
-          id?: string
-          p256dh: string
-          updated_at?: string
-          user_id: string
-        }
-        Update: {
-          auth?: string
-          created_at?: string
-          endpoint?: string
-          id?: string
-          p256dh?: string
-          updated_at?: string
-          user_id?: string
-        }
-        Relationships: []
-      }
       events: {
         Row: {
           address: string | null
@@ -354,6 +276,54 @@ export type Database = {
           },
         ]
       }
+      notifications: {
+        Row: {
+          created_at: string
+          event_id: string
+          id: string
+          kind: Database["public"]["Enums"]["notification_kind"]
+          participant_id: string
+          push_attempts: number
+          pushed_at: string | null
+          read_at: string | null
+        }
+        Insert: {
+          created_at?: string
+          event_id: string
+          id?: string
+          kind: Database["public"]["Enums"]["notification_kind"]
+          participant_id: string
+          push_attempts?: number
+          pushed_at?: string | null
+          read_at?: string | null
+        }
+        Update: {
+          created_at?: string
+          event_id?: string
+          id?: string
+          kind?: Database["public"]["Enums"]["notification_kind"]
+          participant_id?: string
+          push_attempts?: number
+          pushed_at?: string | null
+          read_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notifications_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_participant_id_fkey"
+            columns: ["participant_id"]
+            isOneToOne: false
+            referencedRelation: "event_participants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       problem_reports: {
         Row: {
           admin_note: string | null
@@ -429,6 +399,36 @@ export type Database = {
           id?: string
           updated_at?: string
           username?: string
+        }
+        Relationships: []
+      }
+      push_subscriptions: {
+        Row: {
+          auth: string
+          created_at: string
+          endpoint: string
+          id: string
+          p256dh: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          auth: string
+          created_at?: string
+          endpoint: string
+          id?: string
+          p256dh: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          auth?: string
+          created_at?: string
+          endpoint?: string
+          id?: string
+          p256dh?: string
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }

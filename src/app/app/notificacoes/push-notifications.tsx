@@ -6,6 +6,7 @@ import { Button } from "@/design-system/button";
 type PushState =
   | "loading"
   | "unsupported"
+  | "unconfigured"
   | "ios-install"
   | "denied"
   | "prompt"
@@ -58,7 +59,7 @@ export function PushNotificationsCard() {
 
     async function check() {
       if (!PUBLIC_KEY) {
-        if (active) setState("unsupported");
+        if (active) setState("unconfigured");
         return;
       }
 
@@ -206,6 +207,13 @@ export function PushNotificationsCard() {
       {state === "unsupported" ? (
         <p className="mt-4 text-sm text-ink-soft">
           Este navegador não oferece notificações push. A central de notificações continua
+          funcionando por aqui.
+        </p>
+      ) : null}
+
+      {state === "unconfigured" ? (
+        <p className="mt-4 text-sm text-ink-soft">
+          As notificações push ainda não estão configuradas neste ambiente. A central continua
           funcionando por aqui.
         </p>
       ) : null}
