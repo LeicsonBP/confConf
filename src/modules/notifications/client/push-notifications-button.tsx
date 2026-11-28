@@ -47,9 +47,7 @@ export function PushNotificationsButton({ className = "" }: { className?: string
   let label = "Ativar notificações";
   if (busy) label = "Aguarde...";
   else if (state === "subscribed") label = "Notificações ativas";
-  else if (state === "denied") label = "Notificações bloqueadas";
   else if (state === "error") label = "Tentar novamente";
-  else if (unavailable) label = "Ativar notificações";
 
   const title = unavailable
     ? "Notificações indisponíveis neste ambiente. Abra a central de notificações para saber mais."
