@@ -40,7 +40,7 @@ Em **Settings → Environment Variables**, com o mesmo valor para **Production**
 
 > `SUPABASE_SERVICE_ROLE_KEY`, `APP_SECRET`, `VAPID_PRIVATE_KEY` e `CRON_SECRET` **nunca** com prefixo `NEXT_PUBLIC_`.
 > O arquivo `.ops/confconf.env` é local e ignorado pelo git — não cole esses valores em arquivos versionados.
-> O cron `/api/cron/notifications` é configurado em `vercel.json` e roda diariamente às 12:00 UTC.
+> O schedule `/api/cron/notifications` é configurado em `vercel.json` e roda diariamente às 09:00 em `America/Sao_Paulo`. A Vercel envia `Authorization: Bearer $CRON_SECRET` automaticamente.
 
 ## 4. Branches e ambientes
 

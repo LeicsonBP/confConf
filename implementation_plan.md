@@ -81,7 +81,7 @@ Convenção de identificadores usada em todo o documento: `D-` decisão, `REQ-` 
 | D-31 | Removida a opção **“Outra restrição”**; cadastros existentes foram limpos e o campo de detalhe ficou obsoleto | Cliente (2026-11-14) | Ajusta BR-18 e §11.8 |
 | D-32 | Bloquear **cadastro duplicado** no mesmo evento por nome normalizado + data de nascimento; nesse caso, mostrar o usuário existente e redirecionar para o login com ele preenchido | Cliente (2026-11-28) | Ajusta BR-43; limpeza dos duplicados antigos |
 | D-33 | Login do participante com **duas formas**: usuário + senha ou **nome completo + data de nascimento + senha**; convite ganha botão de login no topo | Cliente (2026-11-28) | Ajusta BR-44 |
-| D-34 | Notificações **push via PWA + central no app**: aviso de sorteio e lembretes de 7 dias e 1 dia antes; cron diário na Vercel | Cliente (2026-11-28) | Novo §11.9; ajusta O-10 |
+| D-34 | Notificações **push via PWA + central no app**: aviso de sorteio e lembretes de 7 dias e 1 dia antes; schedule diário na Vercel | Cliente (2026-11-28) | Novo §11.9; ajusta O-10 |
 
 ---
 
@@ -1112,9 +1112,9 @@ Cálculo: `quantidade = arredonda_para_cima(pessoas × consumo, múltiplo de 5)`
 
 - Central em `/app/notificacoes`, com sino e contador de não lidas no cabeçalho do participante.
 - O sorteio cria uma notificação `sorteio` para cada participante ativo; desfazer o sorteio remove essas notificações.
-- O cron diário cria os lembretes `evento_7d` e `evento_1d` exatamente na data local correspondente; a unique `(participant_id, kind)` evita duplicidade.
+- O schedule diário cria os lembretes `evento_7d` e `evento_1d` exatamente na data local correspondente; a unique `(participant_id, kind)` evita duplicidade.
 - Push via PWA é opcional: exige instalar o app e autorizar notificações. Sem isso, o aviso continua na central.
-- Falhas de push não bloqueiam o sorteio nem a criação das notificações; o cron tenta novamente até 3 vezes.
+- Falhas de push não bloqueiam o sorteio nem a criação das notificações; o schedule tenta novamente até 3 vezes.
 - No iPhone, push só funciona com o app adicionado à Tela de Início (iOS 16.4+).
 
 ---
@@ -1814,6 +1814,7 @@ Nada mais é necessário: Docker, Cloudflare, cartão de crédito e domínio nã
 | 1.37 | 2026-11-28 | Botão "Instalar app no celular" no fim do cadastro e na área do participante, usando o prompt nativo do Chrome com instruções de fallback |
 | 1.38 | 2026-11-28 | Ajustes da confirmação de cadastro: botão de instalação preto, texto "Acessar área do participante", download alinhado ao card e login oculto após o cadastro |
 | 1.39 | 2026-11-28 | Notificações push + central no app: sorteio e lembretes de 7 dias/1 dia, com cron diário e ativação opcional (D-34, BR-45/46) |
+| 1.40 | 2026-11-28 | Migração do Cron Jobs da Vercel para Schedules (path GET, fuso America/Sao_Paulo) |
 
 ---
 
