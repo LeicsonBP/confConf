@@ -205,7 +205,7 @@ export function CredentialCard({
         cadastrar sua lista de desejos e, depois do sorteio, ver quem você tirou.
       </p>
 
-      <div className="grid w-full grid-cols-2 items-start gap-2 sm:flex sm:w-auto sm:gap-3">
+      <div className="grid w-full grid-cols-2 items-stretch gap-2 sm:gap-3">
         <InstallAppButton />
         <PushNotificationsButton />
       </div>

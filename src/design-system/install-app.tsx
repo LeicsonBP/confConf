@@ -55,12 +55,12 @@ export function InstallAppButton({ className = "" }: { className?: string }) {
   }
 
   return (
-    <div className={`flex flex-col gap-2 ${className}`}>
+    <div className={`flex h-full w-full flex-col gap-2 ${className}`}>
       <Button
         type="button"
         variant="primary"
         onClick={install}
-        className="min-h-12 w-full px-2 text-[9px] leading-tight tracking-normal sm:w-auto"
+        className="h-full w-full"
       >
         Instalar app
       </Button>

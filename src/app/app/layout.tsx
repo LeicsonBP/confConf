@@ -51,7 +51,7 @@ export default async function ParticipantLayout({ children }: { children: React.
                     ? `Notificações, ${unreadCount} não lidas`
                     : "Notificações"
                 }
-                className="relative inline-flex h-11 w-11 items-center justify-center border-2 border-ink bg-transparent text-ink transition-colors hover:bg-paper-3"
+                className="relative inline-flex h-11 w-11 items-center justify-center border-2 border-ink bg-transparent text-ink transition-colors hover:bg-paper-3 sm:h-10 sm:w-10"
               >
                 <IconBell size={20} />
                 {unreadCount > 0 ? (
